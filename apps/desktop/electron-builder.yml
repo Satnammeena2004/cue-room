@@ -1,0 +1,30 @@
+appId: com.cueroom.desktop
+productName: CueRoom
+npmRebuild: false
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - build/icon.png
+  - package.json
+asarUnpack:
+  - "**/node_modules/uiohook-napi/**"
+win:
+  icon: build/icon.ico
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: CueRoom
+  uninstallDisplayName: CueRoom
+  deleteAppDataOnUninstall: false

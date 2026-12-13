@@ -1,0 +1,20 @@
+{
+  "name": "cueroom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CueRoom - Live team subtitle cues for client calls",
+  "packageManager": "pnpm@10.17.1",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @cueroom/server --filter @cueroom/desktop dev",
+    "dev:server": "pnpm --filter @cueroom/server dev",
+    "dev:desktop": "pnpm --filter @cueroom/desktop dev",
+    "dev:member": "pnpm --filter @cueroom/desktop dev:member",
+    "build": "pnpm --filter @cueroom/shared build && pnpm --filter @cueroom/server build && pnpm --filter @cueroom/desktop build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "package:win": "pnpm build && pnpm --filter @cueroom/desktop package:win"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
